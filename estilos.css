@@ -1,0 +1,126 @@
+/* --- Estilos Generales y Fondo Pastel con Círculos --- */
+body {
+    background: radial-gradient(circle at 10% 20%, #ffccbc 0%, #d4e7d1 10%, transparent 12%), /* Círculo 1 */
+                radial-gradient(circle at 80% 90%, #ffe0b2 0%, #c8e6c9 10%, transparent 12%), /* Círculo 2 */
+                radial-gradient(circle at 50% 50%, #e0f2f7 0%, #fff9c4 10%, transparent 12%), /* Círculo 3 */
+                radial-gradient(circle at 30% 70%, #f8bbd0 0%, #b2ebf2 10%, transparent 12%), /* Círculo 4 */
+                radial-gradient(circle at 65% 15%, #d1c4e9 0%, #ffcdd2 10%, transparent 12%), /* Círculo 5 */
+                radial-gradient(circle at 25% 40%, #c8e6c9 0%, #b2ebf2 10%, transparent 12%), /* Círculo 6 */
+                radial-gradient(circle at 90% 45%, #fff9c4 0%, #e0f2f7 10%, transparent 12%), /* Círculo 7 */
+                #f4eded; /* Color de fondo base */
+    
+    background-size: 800px 800px, 600px 600px, 700px 700px, 900px 900px, 550px 550px, 750px 750px, 650px 650px; 
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente un poco más juguetona */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh; 
+    align-items: center; 
+}
+
+
+/* --- Estilo del Tablero --- */
+#juego-tablero {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+    gap: 15px; 
+    max-width: 1200px; 
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.7); 
+    border-radius: 15px; 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); 
+}
+
+/* --- Estilo de cada Tarjeta (Personaje) --- */
+.tarjeta-personaje {
+    position: relative;
+    width: 100%;
+    /* aspect-ratio: 1 / 1; Quitamos esto para que el botón pueda alargarlo un poco */
+    overflow: hidden;
+    /* cursor: pointer; Quitamos el cursor de puntero del div principal */
+    border-radius: 12px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    background-color: #ffffff; 
+    display: flex; /* Para organizar el contenido (imagen y botón) */
+    flex-direction: column; /* Coloca la imagen y el botón en columna */
+    justify-content: space-between; /* Espacio entre imagen y botón */
+    align-items: center;
+    padding-bottom: 5px; /* Pequeño espacio debajo del botón */
+}
+
+.tarjeta-personaje img {
+    width: 100%;
+    /* height: 100%; Ajustamos la altura para dejar espacio al botón */
+    max-height: calc(100% - 45px); /* Altura máxima de la imagen, restando espacio para el botón */
+    object-fit: cover; 
+    display: block;
+    border-radius: 10px 10px 0 0; /* Bordes redondeados solo arriba */
+}
+
+/* --- ESTILOS DEL BOTÓN --- */
+.boton-descartar {
+    width: 90%; /* Ancho del botón */
+    padding: 8px 0; /* Padding vertical y horizontal */
+    margin-top: 5px; /* Espacio entre la imagen y el botón */
+    background-color: #4CAF50; /* Color verde */
+    color: white;
+    border: none;
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease; /* Transición suave */
+    flex-shrink: 0; /* Evita que el botón se encoja */
+}
+
+.boton-descartar:hover {
+    background-color: #45a049; /* Verde un poco más oscuro al pasar el ratón */
+    transform: translateY(-1px); /* Efecto ligero al pasar el ratón */
+}
+
+.boton-descartar:active {
+    transform: translateY(0); /* Quita el efecto al hacer clic */
+}
+
+/* --- CLASES CLAVE: Efecto al pulsar el botón --- */
+/* Cuando el botón está 'descartado', la imagen se oscurece */
+.tarjeta-personaje.descartado img {
+    filter: brightness(0.4) grayscale(100%); /* Oscurece y quita el color a la imagen */
+    transition: filter 0.3s ease;
+}
+
+/* Cuando el botón está 'descartado', el botón se pone rojo */
+.tarjeta-personaje.descartado .boton-descartar {
+    background-color: #f44336; /* Color rojo */
+}
+
+
+/* Para pantallas más pequeñas */
+@media (max-width: 768px) {
+    #juego-tablero {
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 10px;
+    }
+    .boton-descartar {
+        font-size: 0.9em;
+        padding: 6px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #juego-tablero {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 8px;
+    }
+    body {
+        padding: 10px;
+    }
+    .boton-descartar {
+        font-size: 0.8em;
+        padding: 5px 0;
+    }
+}
